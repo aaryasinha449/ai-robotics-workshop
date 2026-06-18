@@ -14,13 +14,12 @@ export const submitEnquiry = async (data: EnquiryPayload): Promise<EnquiryRespon
     const response = await api.post<EnquiryResponse>("/api/enquiry", data);
     return response.data;
   } catch (error) {
-    // Graceful fallback so the demo works without a backend.
-    if (axios.isAxiosError(error)) {
-      console.warn("Enquiry API not reachable, simulating success:", error.message);
-    }
-    return {
-      success: true,
-      message: "Enquiry received! We'll be in touch shortly.",
-    };
+  if (axios.isAxiosError(error)) {
+    throw new Error(
+      error.response?.data?.message || "Failed to submit registration"
+    );
   }
+
+  throw new Error("Something went wrong");
+}
 };
